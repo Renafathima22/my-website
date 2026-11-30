@@ -3,13 +3,13 @@
  * @param {number} target
  * @return {number[]}
  */
-var twoSum = function (nums , target){
-    const map = Object.create(null);
-    for(let i = 0; i < nums.length ; i++){
-        const complement = target - nums[i];
-        if(map[complement] !== undefined){
-            return [map[complement], i]
-        }
-        map[nums[i]] = i
+var twoSum = function(nums, target) {
+  let ma = new Map()
+  for (let i = 0; i<nums.length; i++){
+    let diff = target - nums[i]
+    if(ma.has(diff)){
+        return [i,ma.get(diff)]
     }
+    ma.set(nums[i],i)
+  }  
 };
